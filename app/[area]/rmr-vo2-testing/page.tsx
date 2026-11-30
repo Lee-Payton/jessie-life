@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Section, CheckList, CtaButton, FinalCta } from '@/components/ui';
 import FitnessRiskChart from '@/components/FitnessRiskChart';
@@ -94,7 +95,9 @@ export default function ServiceAreaPage({ params }: PageProps) {
                 burned&rdquo; guesses, you get objective information about your resting metabolism,
                 fuel use, cardiorespiratory fitness, and training zones.
               </p>
-              <p>Testing is available through scheduled locations, pop-ups, and partner events.</p>
+              {area.local.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <CtaButton href="/locations">See Upcoming Testing Locations</CtaButton>
@@ -112,6 +115,60 @@ export default function ServiceAreaPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      <Section>
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl md:text-4xl">{area.local.whereHeading}</h2>
+          <div className="mt-6 space-y-4 font-body text-lg text-ink/80">
+            {area.local.where.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <h3 className="mt-10 text-lg">{area.local.travelHeading}</h3>
+          <div className="mt-4 space-y-4 font-body text-lg text-ink/80">
+            {area.local.travel.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <h3 className="mt-10 text-lg">{area.local.groupsHeading}</h3>
+          <div className="mt-4">
+            <CheckList items={area.local.groups} />
+          </div>
+          {area.local.image ? (
+            <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-lg">
+              <Image
+                src={area.local.image.src}
+                alt={area.local.image.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 720px"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <p className="mt-10 font-body text-sm text-ink/60">{area.local.imageTodo}</p>
+          )}
+          <h3 className="mt-10 text-lg">Other testing areas</h3>
+          <ul className="mt-4 space-y-2 font-body text-ink/80">
+            {serviceAreas
+              .filter((other) => other.path !== area.path)
+              .map((other) => (
+                <li key={other.path}>
+                  <Link
+                    href={other.path}
+                    className="underline underline-offset-2 hover:text-terracotta"
+                  >
+                    {other.h1}
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link href="/locations" className="underline underline-offset-2 hover:text-terracotta">
+                All upcoming testing locations
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </Section>
 
       {/* Section 2: What Is Metabolic Breath Testing */}
       <Section bg="creamLight">
