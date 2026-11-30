@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 const REQUEST_FORM_URL = 'https://api.leadconnectorhq.com/widget/form/cNKeY7x7Odxc6gkS0VXH';
 
 export default function InHomeTestingCard() {
@@ -7,8 +9,14 @@ export default function InHomeTestingCard() {
         In-Home / Mobile Testing
       </h3>
       <p className="mt-3 font-body text-ink/80">
-        Prefer to test at home? RMR and VO₂ Max testing are available by request in South Padre
-        Island, Port Isabel, and nearby areas, subject to availability and equipment
+        Prefer to test at home? RMR and VO₂ Max testing are available by request in{' '}
+        <Link
+          href="/south-padre-island/rmr-vo2-testing"
+          className="underline underline-offset-2 hover:text-terracotta"
+        >
+          South Padre Island
+        </Link>
+        , Port Isabel, and nearby areas, subject to availability and equipment
         requirements. An additional $75 in-home service fee applies per visit. Availability and
         equipment requirements are confirmed before scheduling.
       </p>

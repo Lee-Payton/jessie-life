@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 import VideoPage from '@/components/VideoPage';
 
 export const metadata: Metadata = {
   title: 'VO₂ Max Explained: Jessie.Life',
   description:
     'A short video from Jessie on why your fitness is a vital sign and what VO₂ max testing can tell you.',
+  openGraph: pageOpenGraph({
+    title: 'VO₂ Max Explained: Jessie.Life',
+    description:
+      'A short video from Jessie on why your fitness is a vital sign and what VO₂ max testing can tell you.',
+    path: '/metabolism/vo2-max-video',
+  }),
 };
 
 export default function Vo2MaxVideoPage() {
