@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 import VideoPage from '@/components/VideoPage';
 
 export const metadata: Metadata = {
   title: 'Resting Metabolic Rate (RMR) Explained: Jessie.Life',
   description:
     'A short video from Jessie on what resting metabolic rate is and why measuring it beats guessing with an online calculator.',
+  openGraph: pageOpenGraph({
+    title: 'Resting Metabolic Rate (RMR) Explained: Jessie.Life',
+    description:
+      'A short video from Jessie on what resting metabolic rate is and why measuring it beats guessing with an online calculator.',
+    path: '/metabolism/rmr-video',
+  }),
 };
 
 export default function RmrVideoPage() {

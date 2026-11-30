@@ -286,6 +286,16 @@ export default function ServiceAreaPage({ params }: PageProps) {
             symptoms, nutrition, strength, recovery, and midlife health? The Midlife Metabolism &
             Hormone Audit adds that deeper assessment and strategy.
           </p>
+          <p className="mt-4 font-body text-sm text-ink/70">
+            Prefer a quick explainer first?{' '}
+            <Link
+              href="/metabolism/rmr-video"
+              className="underline underline-offset-2 hover:text-terracotta"
+            >
+              Watch the RMR video
+            </Link>
+            .
+          </p>
           <div className="mt-8">
             <CtaButton href="/locations">Find an RMR Testing Location</CtaButton>
           </div>
@@ -359,6 +369,16 @@ export default function ServiceAreaPage({ params }: PageProps) {
             This is a fitness and wellness assessment, not a diagnostic cardiac stress test. People
             with known or suspected heart or lung disease, unexplained chest pain, fainting, or
             significant exercise symptoms should be evaluated medically before participating.
+          </p>
+          <p className="mt-4 font-body text-sm text-ink/70">
+            Prefer a quick explainer first?{' '}
+            <Link
+              href="/metabolism/vo2-max-video"
+              className="underline underline-offset-2 hover:text-terracotta"
+            >
+              Watch the VO₂ max video
+            </Link>
+            .
           </p>
           <div className="mt-8">
             <CtaButton href="/locations">Find a VO₂ Testing Location</CtaButton>
