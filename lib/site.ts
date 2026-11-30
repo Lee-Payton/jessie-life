@@ -12,6 +12,7 @@ export const mainNav = [
   { label: 'Home', href: '/' },
   { label: 'Midlife Reboot', href: '/reboot' },
   { label: 'Metabolic Testing', href: '/metabolism' },
+  { label: 'Locations', href: '/locations' },
   { label: 'Resource Lab', href: '/lab' },
   { label: 'About', href: '/about' },
 ];

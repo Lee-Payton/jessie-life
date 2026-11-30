@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageOpenGraph } from '@/lib/seo';
 import { Section, Eyebrow, CtaButton, FinalCta } from '@/components/ui';
 import Accordion from '@/components/Accordion';
 import { rebootFaqs, testingFaqs } from '@/lib/faq';
@@ -8,6 +9,12 @@ export const metadata: Metadata = {
   title: 'Frequently Asked Questions: Jessie.Life',
   description:
     'Answers about program scope, labs, payment, remote participation, and metabolic testing for the Midlife Reboot and Metabolic Testing.',
+  openGraph: pageOpenGraph({
+    title: 'Frequently Asked Questions: Jessie.Life',
+    description:
+      'Answers about program scope, labs, payment, remote participation, and metabolic testing for the Midlife Reboot and Metabolic Testing.',
+    path: '/faq',
+  }),
 };
 
 export default function FaqPage() {
