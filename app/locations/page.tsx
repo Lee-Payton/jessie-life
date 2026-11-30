@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 import Link from 'next/link';
 import { Section, Eyebrow, CheckList, CtaButton, FinalCta } from '@/components/ui';
 import LocationCard from '@/components/LocationCard';
@@ -10,6 +11,12 @@ export const metadata: Metadata = {
   title: 'Upcoming Testing Locations: Jessie.Life',
   description:
     'See where metabolism and VO₂ testing is currently available, join the notification list, or request a testing day at your location.',
+  openGraph: pageOpenGraph({
+    title: 'Upcoming Testing Locations: Jessie.Life',
+    description:
+      'See where metabolism and VO₂ testing is currently available, join the notification list, or request a testing day at your location.',
+    path: '/locations',
+  }),
 };
 
 const detailsLinkClass =
@@ -135,7 +142,11 @@ export default function LocationsPage() {
               </a>
             </div>
             <p className="mt-4 font-body text-sm text-ink/70">
-              Hosting for Austin-area gyms, studios, clinics, employers, and wellness communities.
+              Hosting for Austin-area gyms, studios, clinics, employers, and wellness communities.{' '}
+              <Link href="/host-guide" className={detailsLinkClass}>
+                See the Host Location Guide
+              </Link>{' '}
+              for space and equipment requirements.
             </p>
           </div>
 
