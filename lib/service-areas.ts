@@ -26,7 +26,6 @@ export type ServiceAreaLocal = {
   groupsHeading: string;
   groups: string[];
   image?: ServiceAreaImage;
-  imageTodo: string;
 };
 
 export type ServiceArea = {
@@ -84,17 +83,13 @@ export const serviceAreas: ServiceArea[] = [
         'Group testing days are available by request on the host page.',
       ],
       travelHeading: 'Getting to testing in South Padre Island',
-      travel: [
-        'TODO(jessie): Add the Island Fitness street address, parking, and arrival notes, including how people reach the island from Port Isabel, Brownsville, and Harlingen.',
-      ],
+      travel: [],
       groupsHeading: 'Who this South Padre Island visit is for',
       groups: [
         'Island Fitness members and other people booking a public appointment',
         'People in South Padre Island, Port Isabel, Brownsville, and Harlingen',
         'In-home visits in South Padre Island, Port Isabel, and nearby areas',
       ],
-      imageTodo:
-        'TODO(jessie): Add a real photo of Island Fitness or testing on South Padre Island. Do not use a stock photo.',
     },
     areaServed: [
       { type: 'City', name: 'South Padre Island' },
@@ -146,20 +141,15 @@ export const serviceAreas: ServiceArea[] = [
       whereHeading: 'Where testing happens in Austin',
       where: [
         'Appointments are offered through scheduled partner locations, mobile testing days, and private or group events.',
-        'TODO(jessie): Name the Austin partner location, or confirm that this visit is mobile only.',
         'Group testing days are available by request on the host page.',
       ],
       travelHeading: 'Getting to testing in Austin',
-      travel: [
-        'TODO(jessie): Add the Austin testing address, parking, and travel notes for Round Rock, Cedar Park, Georgetown, and Pflugerville.',
-      ],
+      travel: [],
       groupsHeading: 'Who this Austin visit is for',
       groups: [
         'People in Austin, Round Rock, Cedar Park, Georgetown, and Pflugerville',
         'Austin-area gyms, studios, clinics, employers, and wellness communities hosting a testing day',
       ],
-      imageTodo:
-        'TODO(jessie): Add a real photo of the Austin testing visit. Do not use a stock photo.',
     },
     areaServed: [
       { type: 'City', name: 'Austin' },

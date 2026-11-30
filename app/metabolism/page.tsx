@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { pageOpenGraph } from '@/lib/seo';
 import { Section, CheckList, CtaButton, FinalCta } from '@/components/ui';
 import FitnessRiskChart from '@/components/FitnessRiskChart';
 import VerticalVimeo from '@/components/VerticalVimeo';
@@ -36,6 +37,12 @@ export const metadata: Metadata = {
   title: 'Metabolism + VO₂ Testing: Jessie.Life',
   description:
     'Portable breath analysis to measure how your body uses energy at rest and oxygen during exercise. RMR ($125) and VO₂ max ($195) testing available through scheduled locations, pop-ups, and partner events.',
+  openGraph: pageOpenGraph({
+    title: 'Metabolism + VO₂ Testing: Jessie.Life',
+    description:
+      'Portable breath analysis to measure how your body uses energy at rest and oxygen during exercise. RMR ($125) and VO₂ max ($195) testing available through scheduled locations, pop-ups, and partner events.',
+    path: '/metabolism',
+  }),
 };
 
 export default function MetabolismPage() {

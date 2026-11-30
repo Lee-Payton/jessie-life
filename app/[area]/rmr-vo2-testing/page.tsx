@@ -124,17 +124,21 @@ export default function ServiceAreaPage({ params }: PageProps) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <h3 className="mt-10 text-lg">{area.local.travelHeading}</h3>
-          <div className="mt-4 space-y-4 font-body text-lg text-ink/80">
-            {area.local.travel.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          {area.local.travel.length > 0 && (
+            <>
+              <h3 className="mt-10 text-lg">{area.local.travelHeading}</h3>
+              <div className="mt-4 space-y-4 font-body text-lg text-ink/80">
+                {area.local.travel.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </>
+          )}
           <h3 className="mt-10 text-lg">{area.local.groupsHeading}</h3>
           <div className="mt-4">
             <CheckList items={area.local.groups} />
           </div>
-          {area.local.image ? (
+          {area.local.image && (
             <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-lg">
               <Image
                 src={area.local.image.src}
@@ -144,8 +148,6 @@ export default function ServiceAreaPage({ params }: PageProps) {
                 className="object-cover"
               />
             </div>
-          ) : (
-            <p className="mt-10 font-body text-sm text-ink/60">{area.local.imageTodo}</p>
           )}
           <h3 className="mt-10 text-lg">Other testing areas</h3>
           <ul className="mt-4 space-y-2 font-body text-ink/80">
