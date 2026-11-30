@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 import { Section, Eyebrow, CheckList, CtaButton, FinalCta } from '@/components/ui';
 import Accordion, { type QA } from '@/components/Accordion';
 import FitnessRiskChart from '@/components/FitnessRiskChart';
@@ -76,6 +77,12 @@ export const metadata: Metadata = {
   title: 'Bring Jessie to Your Location: Jessie.Life',
   description:
     'Bring portable RMR and VO₂ max testing to your gym, studio, clinic, med spa, office, retreat, or wellness event.',
+  openGraph: pageOpenGraph({
+    title: 'Bring Jessie to Your Location: Jessie.Life',
+    description:
+      'Bring portable RMR and VO₂ max testing to your gym, studio, clinic, med spa, office, retreat, or wellness event.',
+    path: '/host',
+  }),
 };
 
 export default function HostPage() {
