@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
+import { pageOpenGraph } from '@/lib/seo';
 import { Section, Eyebrow, CheckList, CtaButton, FinalCta } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Host Location Guide: Jessie.Life',
   description:
     'Space requirements, equipment options, appointment timing, testing flow, and safety procedures for hosting RMR and VO₂ Max metabolic testing.',
+  openGraph: pageOpenGraph({
+    title: 'Host Location Guide: Jessie.Life',
+    description:
+      'Space requirements, equipment options, appointment timing, testing flow, and safety procedures for hosting RMR and VO₂ Max metabolic testing.',
+    path: '/host-guide',
+  }),
 };
 
 export default function HostGuidePage() {

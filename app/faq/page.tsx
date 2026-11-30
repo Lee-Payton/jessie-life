@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Section, Eyebrow, CtaButton, FinalCta } from '@/components/ui';
 import Accordion from '@/components/Accordion';
 import { rebootFaqs, testingFaqs } from '@/lib/faq';
@@ -43,6 +44,16 @@ export default function FaqPage() {
           <div className="mt-8">
             <CtaButton href="/host" variant="secondary">Bring Jessie to Your Location</CtaButton>
           </div>
+          <p className="mt-4 font-body text-sm text-ink/70">
+            Thinking about hosting? The{' '}
+            <Link
+              href="/host-guide"
+              className="underline underline-offset-2 hover:text-terracotta"
+            >
+              Host Location Guide
+            </Link>{' '}
+            covers space, equipment, timing, and safety.
+          </p>
         </div>
       </Section>
 
