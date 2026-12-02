@@ -17,7 +17,7 @@ export default function InHomeTestingCard() {
           South Padre Island
         </Link>
         , Port Isabel, and nearby areas, subject to availability and equipment
-        requirements. An additional $75 in-home service fee applies per visit. Availability and
+        requirements. An additional fee may apply depending on location and hours requested. Availability and
         equipment requirements are confirmed before scheduling.
       </p>
       <div className="mt-6">
