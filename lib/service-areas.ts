@@ -58,7 +58,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: 'Is testing available in South Padre Island right now?',
         answer:
-          'Jessie is testing in South Padre Island through January 12, 2027. Testing is mobile and on-site, and Jessie comes to you. Group testing days are available by request on the host page.',
+          'Jessie is testing in South Padre Island through December 28, 2026. Testing is mobile and on-site, and Jessie comes to you. Group testing days are available by request on the host page.',
       },
       {
         question: 'Which communities does this page cover?',
@@ -99,7 +99,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: 'Is testing available in Austin right now?',
         answer:
-          'Jessie is testing in Austin from mid-January through mid-April 2027. Testing days start the week of January 18, 2027. Testing is mobile and on-site, and Jessie comes to you. Group testing days are available by request on the host page.',
+          'Jessie is testing in Austin from early January through April 2027. Testing is mobile and on-site, and Jessie comes to you. Group testing days are available by request on the host page.',
       },
       {
         question: 'Which communities does this page cover?',
