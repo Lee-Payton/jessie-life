@@ -62,7 +62,7 @@ export default function LocationsPage() {
 
           <div className="mt-12 border-t-2 border-forest pt-6">
             <p className="font-body text-sm font-semibold uppercase tracking-widest text-terracotta">
-              Available now through January 12, 2027
+              Available now through December 28, 2026
             </p>
             <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-forest md:text-3xl">
               South Padre Island &middot; Port Isabel &middot; Rio Grande Valley
@@ -112,15 +112,14 @@ export default function LocationsPage() {
 
           <div className="mt-14 border-t-2 border-forest pt-6">
             <p className="font-body text-sm font-semibold uppercase tracking-widest text-terracotta">
-              Mid-January through mid-April 2027
+              Early January through April 2027
             </p>
             <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-forest md:text-3xl">
               Austin &middot; Central Texas
             </h3>
             <p className="mt-3 font-body text-lg text-ink/80">
-              Metabolic and VO₂ Max testing is in the Austin area from mid-January through mid-April
-              2027. Testing days start the week of January 18, 2027, with appointments offered
-              through scheduled partner locations, mobile testing days, and private or group events.
+              Appointments offered through scheduled partner locations, mobile testing days, and
+              private or group events.
             </p>
             <p className="mt-4">
               <Link href="/austin/rmr-vo2-testing" className={detailsLinkClass}>
