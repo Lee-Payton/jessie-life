@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/seo';
 import { Section, CheckList, CtaButton, FinalCta } from '@/components/ui';
 import FitnessRiskChart from '@/components/FitnessRiskChart';
-import VerticalVimeo from '@/components/VerticalVimeo';
+import VerticalVimeo, { vimeoEmbedUrl } from '@/components/VerticalVimeo';
 
 const WHY_VO2_CARDS: [string, string][] = [
   [
@@ -33,6 +33,57 @@ const VO2_SOURCES: [string, string][] = [
   ['Hawkins and Wiswell, 2003', 'https://pubmed.ncbi.nlm.nih.gov/12974656/'],
 ];
 
+const RMR_SHOWS = [
+  'How much energy your body uses at rest',
+  'Whether your measured metabolism is higher or lower than predicted',
+  'Whether you are relying more on fat or carbohydrate for fuel at rest',
+  'How your basic energy needs compare with your current nutrition goals',
+];
+
+const VO2_SHOWS = [
+  'How much oxygen your body can use during hard exercise',
+  'Your cardiorespiratory fitness level',
+  'Individualized heart-rate and training zones',
+  'How your body uses fuel at different exercise intensities',
+  'A baseline you can retest after a training, nutrition, or health phase',
+];
+
+// uploadDate values are the Vimeo oEmbed upload_date for each video.
+// thumbnailUrl is the full vertical Vimeo poster (d_640). vumbnail.com crops these
+// reels to 16:9 and cuts off the title card, so it is not used.
+const METABOLISM_VIDEOS = [
+  {
+    videoId: '1249500805',
+    name: 'RMR testing explainer from Jessie',
+    description: `Resting metabolic testing can help show: ${RMR_SHOWS.join('. ')}.`,
+    thumbnailUrl:
+      'https://i.vimeocdn.com/video/2229906520-9214ff9d081c575229424879c89cc565842f55b1235e92da4412647d1947edde-d_640',
+    uploadDate: '2026-11-23T18:52:34Z',
+  },
+  {
+    videoId: '1249501853',
+    name: 'VO₂ max testing explainer from Jessie',
+    description: `VO₂ testing can help show: ${VO2_SHOWS.join('. ')}.`,
+    thumbnailUrl:
+      'https://i.vimeocdn.com/video/2229902822-90be1065516af5b353ed499f51f2a59ea3eff13fe8919e6e3e842da31bd2a57f-d_640',
+    uploadDate: '2026-11-23T18:58:29Z',
+  },
+] as const;
+
+function metabolismVideoJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': METABOLISM_VIDEOS.map((video) => ({
+      '@type': 'VideoObject',
+      name: video.name,
+      description: video.description,
+      thumbnailUrl: video.thumbnailUrl,
+      uploadDate: video.uploadDate,
+      embedUrl: vimeoEmbedUrl(video.videoId),
+    })),
+  };
+}
+
 export const metadata: Metadata = {
   title: 'Metabolism + VO₂ Testing: Jessie.Life',
   description:
@@ -46,8 +97,11 @@ export const metadata: Metadata = {
 };
 
 export default function MetabolismPage() {
+  const videoJsonLd = JSON.stringify(metabolismVideoJsonLd()).replace(/</g, '\\u003c');
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoJsonLd }} />
       {/* Section 1 — Hero */}
       <section className="bg-cream">
         <div className="container-content grid items-center gap-12 py-14 md:grid-cols-2 md:py-20">
@@ -102,7 +156,7 @@ export default function MetabolismPage() {
           </div>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <div>
-              <VerticalVimeo videoId="1249500805" title="RMR testing explainer from Jessie" />
+              <VerticalVimeo videoId={METABOLISM_VIDEOS[0].videoId} title={METABOLISM_VIDEOS[0].name} />
               <p className="mb-4 font-body text-sm">
                 <Link
                   href="/metabolism/rmr-video"
@@ -113,18 +167,11 @@ export default function MetabolismPage() {
               </p>
               <h3 className="text-lg">Resting metabolic testing can help show:</h3>
               <div className="mt-3">
-                <CheckList
-                  items={[
-                    'How much energy your body uses at rest',
-                    'Whether your measured metabolism is higher or lower than predicted',
-                    'Whether you are relying more on fat or carbohydrate for fuel at rest',
-                    'How your basic energy needs compare with your current nutrition goals',
-                  ]}
-                />
+                <CheckList items={[...RMR_SHOWS]} />
               </div>
             </div>
             <div>
-              <VerticalVimeo videoId="1249501853" title="VO₂ max testing explainer from Jessie" />
+              <VerticalVimeo videoId={METABOLISM_VIDEOS[1].videoId} title={METABOLISM_VIDEOS[1].name} />
               <p className="mb-4 font-body text-sm">
                 <Link
                   href="/metabolism/vo2-max-video"
@@ -135,15 +182,7 @@ export default function MetabolismPage() {
               </p>
               <h3 className="text-lg">VO₂ testing can help show:</h3>
               <div className="mt-3">
-                <CheckList
-                  items={[
-                    'How much oxygen your body can use during hard exercise',
-                    'Your cardiorespiratory fitness level',
-                    'Individualized heart-rate and training zones',
-                    'How your body uses fuel at different exercise intensities',
-                    'A baseline you can retest after a training, nutrition, or health phase',
-                  ]}
-                />
+                <CheckList items={[...VO2_SHOWS]} />
               </div>
             </div>
           </div>

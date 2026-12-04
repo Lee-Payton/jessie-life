@@ -1,5 +1,5 @@
 import { Section, CtaButton } from '@/components/ui';
-import VerticalVimeo from '@/components/VerticalVimeo';
+import VerticalVimeo, { vimeoEmbedUrl } from '@/components/VerticalVimeo';
 
 type VideoPageProps = {
   eyebrow: string;
@@ -31,7 +31,7 @@ export default function VideoPage({
     description: intro,
     thumbnailUrl,
     uploadDate,
-    embedUrl: `https://player.vimeo.com/video/${videoId}?autopause=0&player_id=0&app_id=58479`,
+    embedUrl: vimeoEmbedUrl(videoId),
   }).replace(/</g, '\\u003c');
 
   return (

@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalHero, LegalBody, LegalSection } from '@/components/LegalContent';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Booking, Cancellation & Rescheduling Policy: Jessie.Life',
   description:
     'Cancellation, rescheduling, and no-show terms for metabolic testing appointments and virtual consultations booked with Jessie Faber d/b/a dotLife Optimal Health.',
+  openGraph: pageOpenGraph({
+    title: 'Booking, Cancellation & Rescheduling Policy: Jessie.Life',
+    description:
+      'Cancellation, rescheduling, and no-show terms for metabolic testing appointments and virtual consultations booked with Jessie Faber d/b/a dotLife Optimal Health.',
+    path: '/booking-policy',
+  }),
 };
 
 export default function BookingPolicyPage() {

@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalHero, LegalBody, LegalSection, LegalList } from '@/components/LegalContent';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Privacy & Consumer Health Data Policy: Jessie.Life',
   description:
     'What information Jessie.life may collect, why it is collected, how it may be used or shared, and the choices you have regarding your information.',
+  openGraph: pageOpenGraph({
+    title: 'Privacy & Consumer Health Data Policy: Jessie.Life',
+    description:
+      'What information Jessie.life may collect, why it is collected, how it may be used or shared, and the choices you have regarding your information.',
+    path: '/privacy',
+  }),
 };
 
 export default function PrivacyPage() {

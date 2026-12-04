@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/seo';
 import { Section, Eyebrow, CtaButton, FinalCta } from '@/components/ui';
 import Accordion from '@/components/Accordion';
-import { rebootFaqs, testingFaqs } from '@/lib/faq';
+import { faqPageJsonLd, rebootFaqs, testingFaqs, toAccordionItems } from '@/lib/faq';
 
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions: Jessie.Life',
@@ -18,8 +18,11 @@ export const metadata: Metadata = {
 };
 
 export default function FaqPage() {
+  const faqJsonLd = JSON.stringify(faqPageJsonLd([...rebootFaqs, ...testingFaqs])).replace(/</g, '\\u003c');
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <section className="bg-cream">
         <div className="container-content py-14 md:py-20">
           <div className="mx-auto max-w-3xl">
@@ -37,7 +40,7 @@ export default function FaqPage() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl md:text-3xl">Midlife Reboot FAQs</h2>
           <div className="mt-6">
-            <Accordion items={rebootFaqs} />
+            <Accordion items={toAccordionItems(rebootFaqs)} />
           </div>
         </div>
       </Section>
@@ -46,7 +49,7 @@ export default function FaqPage() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl md:text-3xl">Metabolic Testing FAQs</h2>
           <div className="mt-6">
-            <Accordion items={testingFaqs} />
+            <Accordion items={toAccordionItems(testingFaqs)} />
           </div>
           <div className="mt-8">
             <CtaButton href="/host" variant="secondary">Bring Jessie to Your Location</CtaButton>

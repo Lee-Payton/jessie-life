@@ -4,11 +4,18 @@ import Link from 'next/link';
 import { CtaButton } from '@/components/ui';
 import { CircleBadge } from '@/components/icons';
 import { ContourLines, SprigDoodle, MoleculeDoodle, LoopDoodle } from '@/components/decor';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'About Jessie Faber: Jessie.Life',
   description:
     'Functional health practitioner, researcher, and educator helping women in perimenopause and menopause connect the dots between hormones, symptoms, labs, metabolism, strength, and real life.',
+  openGraph: pageOpenGraph({
+    title: 'About Jessie Faber: Jessie.Life',
+    description:
+      'Functional health practitioner, researcher, and educator helping women in perimenopause and menopause connect the dots between hormones, symptoms, labs, metabolism, strength, and real life.',
+    path: '/about',
+  }),
 };
 
 const personalParagraphs = [

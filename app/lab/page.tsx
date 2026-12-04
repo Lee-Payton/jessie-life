@@ -2,11 +2,18 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Section, CheckList, CtaButton } from '@/components/ui';
 import { ArticleGrid, FeaturedArticleGrid, type FeaturedArticle } from '@/components/ArticleGrid';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'The Resource Lab: Jessie.Life',
   description:
     'Practical science for living better, longer. Free articles on menopause, hormones, metabolism, nutrition, strength, and healthy aging.',
+  openGraph: pageOpenGraph({
+    title: 'The Resource Lab: Jessie.Life',
+    description:
+      'Practical science for living better, longer. Free articles on menopause, hormones, metabolism, nutrition, strength, and healthy aging.',
+    path: '/lab',
+  }),
 };
 
 // Paste the real Substack links here. Anything left empty renders as a clearly

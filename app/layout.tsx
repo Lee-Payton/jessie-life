@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import BookingAnalytics from '@/components/BookingAnalytics';
 import StickyBookBar from '@/components/StickyBookBar';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
+import { defaultShareImage } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -47,21 +48,14 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: 'Jessie.Life',
     type: 'website',
-    images: [
-      {
-        url: '/images/home-hero.png',
-        width: 1448,
-        height: 1086,
-        alt: 'Jessie Faber sitting with a warm mug of coffee',
-      },
-    ],
+    images: [defaultShareImage],
   },
   twitter: {
     card: 'summary_large_image',
     images: [
       {
-        url: '/images/home-hero.png',
-        alt: 'Jessie Faber sitting with a warm mug of coffee',
+        url: defaultShareImage.url,
+        alt: defaultShareImage.alt,
       },
     ],
   },
