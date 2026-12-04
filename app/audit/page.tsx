@@ -1,11 +1,22 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Section, Eyebrow, CheckList, CtaButton, FinalCta } from '@/components/ui';
+import { pageOpenGraph } from '@/lib/seo';
+import { getServiceArea } from '@/lib/service-areas';
+
+// No Audit-specific Practice Better URL exists. South Padre is the only live booking link.
+const auditBookingUrl = getServiceArea('south-padre-island')?.bookingUrl;
 
 export const metadata: Metadata = {
   title: 'The Midlife Metabolism & Hormone Audit: Jessie.Life',
   description:
     'A focused whole-health consultation built around objective metabolic testing, your symptom picture, and the real-life factors that influence how your body is functioning right now. $295.',
+  openGraph: pageOpenGraph({
+    title: 'The Midlife Metabolism & Hormone Audit: Jessie.Life',
+    description:
+      'A focused whole-health consultation built around objective metabolic testing, your symptom picture, and the real-life factors that influence how your body is functioning right now. $295.',
+    path: '/audit',
+  }),
 };
 
 export default function AuditPage() {
@@ -48,8 +59,15 @@ export default function AuditPage() {
               The breath test is completed in person at one of my scheduled testing locations. Check
               current locations before purchasing your Audit.
             </p>
-            <div className="mt-8">
-              <CtaButton href="/locations">Find a Testing Location</CtaButton>
+            <div className="mt-8 flex flex-wrap gap-4">
+              {auditBookingUrl ? (
+                <a href={auditBookingUrl} className="btn-primary">
+                  Book the Midlife Metabolism & Hormone Audit
+                </a>
+              ) : null}
+              <CtaButton href="/locations" variant="secondary">
+                Find a Testing Location
+              </CtaButton>
             </div>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
@@ -245,9 +263,16 @@ export default function AuditPage() {
         title="Before you cut more, measure more."
         texture="br"
         actions={
-          <a href="/locations" className="btn-forest w-full whitespace-nowrap sm:w-auto">
-            Find a Testing Location
-          </a>
+          <>
+            {auditBookingUrl ? (
+              <a href={auditBookingUrl} className="btn-forest w-full text-center sm:w-auto">
+                Book the Midlife Metabolism & Hormone Audit
+              </a>
+            ) : null}
+            <a href="/locations" className="btn-forest-outline w-full whitespace-nowrap sm:w-auto">
+              Find a Testing Location
+            </a>
+          </>
         }
       >
         <p>

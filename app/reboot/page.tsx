@@ -2,12 +2,19 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Section, Eyebrow, CheckList, CtaButton } from '@/components/ui';
 import { ContourLines, SprigDoodle, MoleculeDoodle } from '@/components/decor';
+import { pageOpenGraph } from '@/lib/seo';
 import { links } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'The Midlife Reboot: Jessie.Life',
   description:
     'A six-month, lab-guided health strategy for women navigating perimenopause, menopause, hormone therapy, metabolism changes, and burnout. $1,500. Lab fees separate.',
+  openGraph: pageOpenGraph({
+    title: 'The Midlife Reboot: Jessie.Life',
+    description:
+      'A six-month, lab-guided health strategy for women navigating perimenopause, menopause, hormone therapy, metabolism changes, and burnout. $1,500. Lab fees separate.',
+    path: '/reboot',
+  }),
 };
 
 export default function RebootPage() {

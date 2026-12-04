@@ -1,7 +1,64 @@
-import type { QA } from '@/components/Accordion';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
+import type { QA } from '@/components/Accordion';
 
-export const rebootFaqs: QA[] = [
+type InlinePart = string | { br: true } | { href: string; label: string };
+
+export type FaqItem = {
+  q: string;
+  a: (string | InlinePart[])[];
+};
+
+function renderInline(parts: InlinePart[]): ReactNode {
+  return parts.map((part, index) => {
+    if (typeof part === 'string') return <span key={index}>{part}</span>;
+    if ('br' in part) return <br key={index} />;
+    return (
+      <Link key={index} href={part.href} className="font-bold text-terracotta">
+        {part.label}
+      </Link>
+    );
+  });
+}
+
+export function toAccordionItems(items: FaqItem[]): QA[] {
+  return items.map((item) => ({
+    q: item.q,
+    a: item.a.map((paragraph) => (typeof paragraph === 'string' ? paragraph : renderInline(paragraph))),
+  }));
+}
+
+export function faqAnswerText(item: FaqItem): string {
+  return item.a
+    .map((paragraph) => {
+      if (typeof paragraph === 'string') return paragraph;
+      return paragraph
+        .map((part) => {
+          if (typeof part === 'string') return part;
+          if ('br' in part) return '\n';
+          return part.label;
+        })
+        .join('');
+    })
+    .join('\n\n');
+}
+
+export function faqPageJsonLd(items: FaqItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faqAnswerText(item),
+      },
+    })),
+  };
+}
+
+export const rebootFaqs: FaqItem[] = [
   {
     q: 'Do I need to be in menopause to join?',
     a: [
@@ -129,7 +186,7 @@ export const rebootFaqs: QA[] = [
   },
 ];
 
-export const testingFaqs: QA[] = [
+export const testingFaqs: FaqItem[] = [
   {
     q: 'What is the difference between RMR and VO₂ max testing?',
     a: [
@@ -189,18 +246,14 @@ export const testingFaqs: QA[] = [
   {
     q: 'What is your cancellation and rescheduling policy?',
     a: [
-      <>
-        Metabolic testing requires advance preparation and may only be available on specific
-        testing dates, so cancellation and rescheduling terms depend on how close you are to your
-        appointment. Virtual consultations have separate rescheduling terms.
-        <br />
-        <br />
-        Please review the full{' '}
-        <Link href="/booking-policy" className="font-bold text-terracotta">
-          Booking, Cancellation & Rescheduling Policy
-        </Link>{' '}
-        before scheduling.
-      </>,
+      [
+        'Metabolic testing requires advance preparation and may only be available on specific testing dates, so cancellation and rescheduling terms depend on how close you are to your appointment. Virtual consultations have separate rescheduling terms.',
+        { br: true },
+        { br: true },
+        'Please review the full ',
+        { href: '/booking-policy', label: 'Booking, Cancellation & Rescheduling Policy' },
+        ' before scheduling.',
+      ],
     ],
   },
 ];

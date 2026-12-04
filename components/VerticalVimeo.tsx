@@ -5,6 +5,10 @@ type VerticalVimeoProps = {
   lazy?: boolean;
 };
 
+export function vimeoEmbedUrl(videoId: string) {
+  return `https://player.vimeo.com/video/${videoId}?autopause=0&player_id=0&app_id=58479`;
+}
+
 export default function VerticalVimeo({
   videoId,
   title,
@@ -16,7 +20,7 @@ export default function VerticalVimeo({
     <figure className={`mx-auto w-full ${width}`}>
       <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink/5 shadow-md ring-1 ring-ink/10">
         <iframe
-          src={`https://player.vimeo.com/video/${videoId}?autopause=0&player_id=0&app_id=58479`}
+          src={vimeoEmbedUrl(videoId)}
           title={title}
           loading={lazy ? 'lazy' : 'eager'}
           allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"

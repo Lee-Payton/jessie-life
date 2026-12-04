@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { routeLastModified } from '@/lib/last-modified';
 import { serviceAreas } from '@/lib/service-areas';
 import { siteConfig } from '@/lib/site';
 
@@ -26,12 +27,10 @@ const publicRoutes = [
   '/reboot',
 ] as const;
 
-const lastModified = new Date('2026-11-30T00:00:00.000Z');
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [...publicRoutes, ...serviceAreas.map((area) => area.path)];
   return paths.map((path) => ({
     url: path === '/' ? siteConfig.url : `${siteConfig.url}${path}`,
-    lastModified,
+    lastModified: routeLastModified(path),
   }));
 }

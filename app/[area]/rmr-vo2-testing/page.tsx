@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Section, CheckList, CtaButton, FinalCta } from '@/components/ui';
 import FitnessRiskChart from '@/components/FitnessRiskChart';
 import Accordion from '@/components/Accordion';
+import { businessImagePath, defaultShareImage } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 import { getServiceArea, serviceAreaJsonLd, serviceAreas } from '@/lib/service-areas';
 
@@ -30,14 +31,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       title: area.title,
       description: area.description,
       url: area.path,
-      images: [
-        {
-          url: `${siteConfig.url}/images/home-hero.png`,
-          width: 1448,
-          height: 1086,
-          alt: 'Jessie Faber sitting with a warm mug of coffee',
-        },
-      ],
+      images: [defaultShareImage],
     },
   };
 }
@@ -72,7 +66,9 @@ const VO2_SOURCES: [string, string][] = [
 export default function ServiceAreaPage({ params }: PageProps) {
   const area = getServiceArea(params.area);
   if (!area) notFound();
-  const jsonLd = JSON.stringify(serviceAreaJsonLd(area, siteConfig.url)).replace(/</g, '\\u003c');
+  const jsonLd = JSON.stringify(serviceAreaJsonLd(area, siteConfig.url))
+    .replaceAll(`${siteConfig.url}/images/PNOE.png`, `${siteConfig.url}${businessImagePath}`)
+    .replace(/</g, '\\u003c');
 
   return (
     <>
