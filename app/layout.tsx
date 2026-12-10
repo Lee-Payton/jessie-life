@@ -36,6 +36,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   verification: {
     google: 'mt1SHq4p20TBXhFAbuL5FBOkoq_D2gj2-yLQqFqYsVs',
+    other: {
+      'business-profile-verification':
+        'pQmgn7ycieYBnSb-VKr08QMkCmmBw08YVh6KyIj9sBU',
+    },
   },
   // './' resolves against each page pathname, so every route gets its own canonical.
   alternates: {
