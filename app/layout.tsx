@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import BookingAnalytics from '@/components/BookingAnalytics';
 import StickyBookBar from '@/components/StickyBookBar';
 import { GA_MEASUREMENT_ID } from '@/lib/analytics';
+import { defaultShareImage } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -35,6 +36,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   verification: {
     google: 'mt1SHq4p20TBXhFAbuL5FBOkoq_D2gj2-yLQqFqYsVs',
+    other: {
+      'business-profile-verification':
+        'pQmgn7ycieYBnSb-VKr08QMkCmmBw08YVh6KyIj9sBU',
+    },
   },
   // './' resolves against each page pathname, so every route gets its own canonical.
   alternates: {
@@ -47,21 +52,14 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: 'Jessie.Life',
     type: 'website',
-    images: [
-      {
-        url: '/images/home-hero.png',
-        width: 1448,
-        height: 1086,
-        alt: 'Jessie Faber sitting with a warm mug of coffee',
-      },
-    ],
+    images: [defaultShareImage],
   },
   twitter: {
     card: 'summary_large_image',
     images: [
       {
-        url: '/images/home-hero.png',
-        alt: 'Jessie Faber sitting with a warm mug of coffee',
+        url: defaultShareImage.url,
+        alt: defaultShareImage.alt,
       },
     ],
   },
