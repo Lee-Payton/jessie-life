@@ -1,3 +1,4 @@
+import GetInTouch from '@/components/GetInTouch';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/seo';
@@ -83,6 +84,7 @@ export default function FaqPage() {
       >
         <p>Start with the level of support that fits where you are now.</p>
       </FinalCta>
+      <GetInTouch />
     </>
   );
 }
