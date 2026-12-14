@@ -27,7 +27,7 @@ export default function Footer() {
           <ul className="space-y-2.5">
             {footerNav.navigation.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="font-body text-sm text-ink/80 transition-colors hover:text-terracotta">
+                <Link href={item.href} className={`font-body text-sm text-ink/80 transition-colors hover:text-terracotta${item.href === '/contact' ? ' inline-flex min-h-11 min-w-11 items-center' : ''}`}>
                   {item.label}
                 </Link>
               </li>
@@ -41,7 +41,7 @@ export default function Footer() {
           <ul className="space-y-2.5">
             {footerNav.more.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={`font-body text-sm text-ink/80 transition-colors hover:text-terracotta${item.href === '/contact' ? ' inline-flex min-h-11 min-w-11 items-center' : ''}`}>
+                <Link href={item.href} className="font-body text-sm text-ink/80 transition-colors hover:text-terracotta">
                   {item.label}
                 </Link>
               </li>
