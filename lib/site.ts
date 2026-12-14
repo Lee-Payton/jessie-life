@@ -25,11 +25,11 @@ export const footerNav = {
     { label: 'Resource Lab', href: '/lab' },
     { label: 'About', href: '/about' },
     { label: 'Upcoming Locations', href: '/locations' },
+    { label: 'Contact', href: '/contact' },
   ],
   more: [
     { label: 'Bring Jessie to Your Location', href: '/host' },
     { label: 'FAQ', href: '/faq' },
-    { label: 'Contact', href: '/contact' },
     { label: 'Booking & Rescheduling Policy', href: '/booking-policy' },
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Website Disclaimer', href: '/disclaimer' },
