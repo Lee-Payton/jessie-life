@@ -1,3 +1,4 @@
+import GetInTouch from '@/components/GetInTouch';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CtaButton } from '@/components/ui';
@@ -355,6 +356,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <GetInTouch />
     </>
   );
 }
