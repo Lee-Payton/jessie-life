@@ -29,10 +29,10 @@ export default function ContactPage() {
       </section>
 
       <Section bg="creamLight" className="px-0 sm:px-6 md:px-10">
-        <div className="mx-auto min-h-[1010px] w-full max-w-3xl">
+        <div className="mx-auto min-h-[1034px] w-full max-w-3xl">
           <iframe
             src="https://api.leadconnectorhq.com/widget/form/Gc95h8kuZTONJlOpqoyB"
-            style={{ width: '100%', height: '1010px', minHeight: '1010px', border: 'none', borderRadius: '3px' }}
+            style={{ width: '100%', height: '100%', minHeight: '1034px', border: 'none', borderRadius: '3px' }}
             scrolling="no"
             id="inline-Gc95h8kuZTONJlOpqoyB"
             data-layout="{'id':'INLINE'}"
@@ -43,7 +43,7 @@ export default function ContactPage() {
             data-deactivation-type="neverDeactivate"
             data-deactivation-value=""
             data-form-name="Website Contact Form"
-            data-height="1010"
+            data-height="1034"
             data-layout-iframe-id="inline-Gc95h8kuZTONJlOpqoyB"
             data-form-id="Gc95h8kuZTONJlOpqoyB"
             data-cookie-consent="true"
